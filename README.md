@@ -1,207 +1,35 @@
-<div align="center">
+# Level Up Alarm
 
-<img src="icons/icon.svg" width="180">
+A browser-based daily planner that turns scheduled tasks into quests. Break a task into subtasks, run a focus session and earn XP when you finish. Progress is stored in your browser.
 
-# ⚔️ LEVEL UP
+## Run locally
 
-### Turn your daily tasks into an RPG progression system
+You need Git, Python 3 and a modern browser. The app uses static HTML, CSS and JavaScript modules. Python serves the files without a build step.
 
-Earn XP. Complete quests. Build streaks. Stop losing boss fights to procrastination.
+**Use a dedicated browser origin.** The current service worker can delete other caches on the same origin during activation. **Reset All** clears all local storage on that origin. Choose an unused port or a separate browser profile to protect other apps. Different paths on the same host and port share storage.
 
-![Status](https://img.shields.io/badge/status-active-success)
-![PWA](https://img.shields.io/badge/PWA-enabled-blue)
-![Offline](https://img.shields.io/badge/offline-ready-purple)
-![License](https://img.shields.io/badge/license-MIT-green)
-
-</div>
-
----
-
-## 🎮 What is LEVEL UP?
-
-LEVEL UP transforms task management into a progression-based productivity game.
-
-Instead of checking off boring to-do items like a spreadsheet accountant from 2007, you gain XP, track achievements, build streaks, and watch your progress grow over time.
-
-Every completed task contributes to your overall progression.
-
----
-
-## ✨ Features
-
-### 📋 Quest-Based Task Management
-
-- Create and organize tasks
-- Task descriptions and notes
-- Subtasks support
-- Difficulty ratings
-- Completion tracking
-- Detailed task history
-
-### ⏳ Built-In Pomodoro System
-
-- 25-minute focus sessions
-- 5-minute break cycles
-- Automatic mode switching
-- Session tracking
-- Focus time analytics
-
-### ⭐ XP & Leveling
-
-- Earn XP for completed tasks
-- Dynamic XP rewards based on difficulty
-- Easy tasks give reduced XP
-- Normal tasks provide base XP
-- Hard tasks grant bonus XP
-- Track progression across levels
-
-### 🏆 Achievements
-
-Unlock milestones as you progress.
-
-Examples:
-
-- First task completed
-- Focus streaks
-- XP milestones
-- Productivity achievements
-
-### 📈 Analytics Dashboard
-
-Track your growth with:
-
-- XP history graph
-- Task completion statistics
-- Heatmap activity view
-- Task type breakdowns
-- Productivity trends
-
-### 📱 Progressive Web App
-
-- Installable on desktop and mobile
-- Offline-ready
-- Custom app icons
-- Service worker caching
-- App-like experience
-
----
-
-## 🖼️ Preview
-
-> Space left for a screenshot in the future.
-
-```text
-Level 12
-██████████████░░░░ 78%
-
-Today's Quests:
-✓ Finish project proposal
-✓ 2 Pomodoro sessions
-□ Review pull requests
-
-+240 XP Earned
-```
-
----
-
-## 🚀 Getting Started
-
-### Clone
-
-```bash
+```sh
 git clone https://github.com/radiating-pumpkin0Zed/levelup-alarm.git
 cd levelup-alarm
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-### Run
+Open [the local planner](http://127.0.0.1:8765/). If you changed the port, use that port in the address. Press **Ctrl+C** in the terminal to stop the server.
 
-If using a local server:
+## Try one quest
 
-```bash
-npm install
-npm run dev
-```
+1. Open a task from the preset schedule. Add a note or break the work into subtasks.
+2. Choose a difficulty and start a focus session. The timer alternates between 25 minutes of work and a 5-minute break.
+3. Mark the task complete and check the XP total. Difficulty affects the reward.
+4. Reload the same address in the same browser profile to check that progress persists. Use undo to reverse a completion.
 
-Or serve the project using your preferred static server.
+## Customize the schedule
 
----
+Edit `SCHED` in [js/data.js](js/data.js). Follow the structure of an existing entry and keep task IDs unique. Saved progress uses those IDs, so reusing an ID for a different task can associate it with old progress.
 
-## 🎯 XP System
+## Implementation notes
 
-| Difficulty | XP Reward |
-|------------|-----------:|
-| Easy | Reduced XP |
-| Normal | Base XP |
-| Hard | Bonus XP |
-
-The harder the challenge, the greater the reward.
-
-Just like life, except this version actually shows you the numbers.
-
----
-
-## 📊 Productivity Philosophy
-
-LEVEL UP is built around a simple idea:
-
-> Consistency beats motivation.
-
-Small daily wins accumulate into meaningful long-term progress.
-
-The app makes that progress visible.
-
----
-
-## 🛠️ Tech Stack
-
-- HTML
-- CSS
-- JavaScript
-- Service Workers
-- Web App Manifest
-- Local Storage
-
----
-
-## 📱 PWA Support
-
-Install LEVEL UP directly from your browser.
-
-Features include:
-
-- Offline access
-- Home screen installation
-- Fast loading
-- Native-app feel
-
----
-
-## 🗺️ Roadmap
-
-- [ ] Cloud sync
-- [ ] User accounts
-- [ ] Custom themes
-- [ ] Skill trees
-- [ ] Daily quests
-- [ ] Leaderboards
-- [ ] Export/import data
-- [ ] Mobile enhancements
-
----
-
-## 🤝 Contributing
-
-Pull requests are welcome.
-
-If you've found a bug, have an idea, or simply wish to increase the global supply of productive nerds, open an issue.
-
----
-
-<div align="center">
-
-## ⚡ Every task completed is XP earned.
-
-### Stop managing tasks.
-### Start gaining levels.
-
-</div>
+- [Task logic](js/app.js) manages focus sessions, completion, XP and undo.
+- [Storage](js/storage.js) loads and saves daily records locally. Clearing site data removes saved progress.
+- [Notifications](js/notifications.js) depend on browser permissions and background behavior. Check reminders on your device before relying on them.
+- [The service worker](sw.js) manages cached assets. Offline availability depends on successful caching.
